@@ -6,25 +6,27 @@ An academic Machine Learning web application that predicts final-year student pl
 
 ## Project Structure
 
+- `streamlit_app.py` — Streamlit Cloud & local Streamlit entrypoint sharing the ML backend and Light/Dark botanical theme.
+- `.streamlit/config.toml` — Streamlit theme and server configuration.
 - `dataset/student_placement_prediction_dataset_2026.csv` — 100,000-row, 26-column dataset used for cleaning, EDA, model comparison, and prediction.
 - `backend/train_model.py` — Audits/cleans the dataset, trains and evaluates **Logistic Regression**, **Decision Tree**, **KNN**, and **Random Forest** (with 80/20 stratified split, repeated 5×2 cross-validation, ROC curves, confusion matrices, timings, and a weighted Decision Matrix), saves the winning pipeline to `models/placement_model.joblib`, writes `models/evaluation_results.json`, and generates 5 PNG plots in `eda_plots/`.
 - `backend/model_service.py` — Input validation, model inference, feature-level explanation, and tailored student recommendations.
-- `backend/server.py` — Multi-threaded Python HTTP server serving the REST API (`/api/health`, `/api/results`, `/api/predict`, `/api/analytics`, `/api/reload-model`) and static frontend.
-- `frontend/` — Modular HTML5, CSS3, and ES6-module frontend implementing all five dashboard views:
-  1. Overview
-  2. Predict Placement
-  3. Model Insights
-  4. Dataset & Analytics
-  5. About Project
+- `backend/server.py` — Multi-threaded Python HTTP server serving the REST API and modular HTML/CSS/JS frontend.
+- `frontend/` — Modular HTML5, CSS3, and ES6-module frontend implementing all five dashboard views.
 
 ## Quick Start
 
-1. **Train & evaluate all 4 models (generates `models/placement_model.joblib`, `models/evaluation_results.json`, and `eda_plots/*.png`):**
+1. **Install dependencies:**
    ```bash
-   python3 backend/train_model.py
+   pip3 install -r requirements.txt
    ```
 
-2. **Run the web server:**
+2. **Run with Streamlit:**
+   ```bash
+   streamlit run streamlit_app.py
+   ```
+
+3. **Or run the standalone HTML/CSS/JS web app:**
    ```bash
    python3 backend/server.py
    ```
