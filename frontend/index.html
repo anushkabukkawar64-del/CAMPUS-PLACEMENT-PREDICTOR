@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Placement Predictor — Predict Potential. Empower Careers.</title>
+  <meta
+    name="description"
+    content="An intelligent machine learning application designed to estimate campus placement outcomes using academic and employability-related attributes."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cpp-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button
+        id="mobileMenuBtn"
+        class="icon-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      ></button>
+      <div class="mobile-brand">
+        <span class="brand-badge-sm" id="mobileBrandIcon"></span>
+        <span class="mobile-brand-name">Campus Placement Predictor</span>
+      </div>
+      <div class="mobile-actions">
+        <button
+          id="mobileThemeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle Light / Dark mode"
+        ></button>
+      </div>
+    </header>
+
+    <!-- Backdrop for mobile drawer -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <a href="#overview" class="brand-lockup" data-route="overview">
+          <div class="brand-logo" id="brandLogo"></div>
+          <div class="brand-text">
+            <span class="brand-title">Campus Placement</span>
+            <span class="brand-subtitle">Predictor</span>
+          </div>
+        </a>
+        <p class="brand-tagline">Predict Potential. Empower Careers.</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary sections">
+        <span class="nav-section-label">Workspace</span>
+        <ul id="navList" class="nav-list"></ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebarQuickPredict" class="sidebar-cta-btn">
+          <span>New Prediction</span>
+          <span id="sidebarCtaIcon" aria-hidden="true"></span>
+        </button>
+
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-switch-btn" data-theme-value="light" aria-pressed="true">
+            <span class="theme-switch-icon" id="themeIconLight"></span>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-switch-btn" data-theme-value="dark" aria-pressed="false">
+            <span class="theme-switch-icon" id="themeIconDark"></span>
+            <span>Dark</span>
+          </button>
+        </div>
+
+        <div class="sidebar-meta">
+          <span>Machine Learning Project | 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+      <div id="pageViewport" class="page-viewport" tabindex="-1"></div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

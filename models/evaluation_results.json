@@ -1,0 +1,1040 @@
+{
+  "generated_at": "2026-12-18T07:13:39.627202+00:00",
+  "dataset": {
+    "source_name": "student_placement_prediction_dataset_2026.csv",
+    "raw_records": 100000,
+    "cleaned_records": 100000,
+    "total_columns": 26,
+    "all_columns": [
+      "student_id",
+      "age",
+      "gender",
+      "cgpa",
+      "branch",
+      "college_tier",
+      "internships_count",
+      "projects_count",
+      "certifications_count",
+      "coding_skill_score",
+      "aptitude_score",
+      "communication_skill_score",
+      "logical_reasoning_score",
+      "hackathons_participated",
+      "github_repos",
+      "linkedin_connections",
+      "mock_interview_score",
+      "attendance_percentage",
+      "backlogs",
+      "extracurricular_score",
+      "leadership_score",
+      "volunteer_experience",
+      "sleep_hours",
+      "study_hours_per_day",
+      "placement_status",
+      "salary_package_lpa"
+    ],
+    "selected_features": [
+      "cgpa",
+      "internships_count",
+      "projects_count",
+      "coding_skill_score",
+      "communication_skill_score"
+    ],
+    "excluded_columns": [
+      {
+        "name": "student_id",
+        "reason": "Unique student identifier with no predictive generalization value."
+      },
+      {
+        "name": "salary_package_lpa",
+        "reason": "Post-placement target leakage (0.0 for Not Placed students)."
+      }
+    ],
+    "target_variable": "placement_status",
+    "placed_count": 54459,
+    "not_placed_count": 45541,
+    "placed_pct": 54.46,
+    "not_placed_pct": 45.54,
+    "missing_values_total": 0,
+    "missing_values_selected_filled": 0,
+    "duplicate_rows": 0,
+    "duplicate_student_ids": 0,
+    "cleaning_summary": "Checked 100,000 records across 26 columns: found 0 missing values, 0 exact duplicate rows, and 0 duplicate student IDs. Excluded student_id (identifier) and salary_package_lpa (target leakage), keeping the 5 core student readiness features.",
+    "preprocessing_steps": [
+      "Excluded student_id and salary_package_lpa to prevent identifier memorization and post-outcome target leakage.",
+      "Selected the 5 core student readiness attributes: cgpa, internships_count, projects_count, coding_skill_score, communication_skill_score.",
+      "Performed a stratified 80/20 train-test split (80,000 train / 20,000 test) so class balance (~54.46% Placed) is preserved.",
+      "Applied StandardScaler inside each Scikit-learn Pipeline so scaling parameters are learned strictly from training folds without data leakage."
+    ],
+    "cohort_averages": [
+      {
+        "key": "cgpa",
+        "label": "CGPA",
+        "unit": "/ 10",
+        "placed_mean": 7.51,
+        "not_placed_mean": 7.48,
+        "overall_mean": 7.5,
+        "min": 4.5,
+        "max": 10.0
+      },
+      {
+        "key": "internships_count",
+        "label": "Internship Count",
+        "unit": "",
+        "placed_mean": 1.57,
+        "not_placed_mean": 1.42,
+        "overall_mean": 1.5,
+        "min": 0.0,
+        "max": 8.0
+      },
+      {
+        "key": "projects_count",
+        "label": "Project Count",
+        "unit": "",
+        "placed_mean": 3.1,
+        "not_placed_mean": 2.89,
+        "overall_mean": 3.0,
+        "min": 0.0,
+        "max": 13.0
+      },
+      {
+        "key": "coding_skill_score",
+        "label": "Coding Skill Score",
+        "unit": "%",
+        "placed_mean": 70.51,
+        "not_placed_mean": 69.01,
+        "overall_mean": 69.83,
+        "min": 20.0,
+        "max": 100.0
+      },
+      {
+        "key": "communication_skill_score",
+        "label": "Communication Skill Score",
+        "unit": "%",
+        "placed_mean": 68.37,
+        "not_placed_mean": 67.47,
+        "overall_mean": 67.96,
+        "min": 20.0,
+        "max": 100.0
+      }
+    ],
+    "internship_placement_rates": {
+      "0": 50.32,
+      "1": 53.7,
+      "2": 55.4,
+      "3": 57.95,
+      "4": 62.04
+    },
+    "project_placement_rates": {
+      "0": 49.09,
+      "1": 51.24,
+      "2": 52.79,
+      "3": 54.3,
+      "4": 55.81,
+      "5": 59.49
+    }
+  },
+  "split_info": {
+    "train_size": 80000,
+    "test_size": 20000,
+    "test_ratio": 0.2,
+    "stratified": true,
+    "cv_strategy": "RepeatedStratifiedKFold (5 splits \u00d7 2 repeats = 10 folds)",
+    "top_accuracy_gap_pct": 0.49,
+    "accuracy_difference_note": "On 20,000 test records, the top models differ by only 0.49 percentage points (and CV folds overlap within \u00b10.26%). A 1\u20132% accuracy gap can arise from sampling variance or threshold calibration rather than true superiority, which is why ROC-AUC, F1-score, repeated CV stability, speed, and interpretability are evaluated together."
+  },
+  "selected_model_id": "logistic_regression",
+  "selected_model_name": "Logistic Regression",
+  "selection_rationale": "Selected with an overall Decision Matrix score of 9.57/10: it achieved 55.77% test accuracy, 67.05% F1-score, 56.44% ROC-AUC, and 55.47% \u00b1 0.26% repeated CV stability while training in 0.0202s and predicting 20,000 students in 0.0041s.",
+  "feature_drivers": [
+    {
+      "key": "internships_count",
+      "label": "Internship Count",
+      "weight": 0.1269,
+      "strength_pct": 100.0,
+      "direction": "Positive"
+    },
+    {
+      "key": "projects_count",
+      "label": "Project Count",
+      "weight": 0.1237,
+      "strength_pct": 97.5,
+      "direction": "Positive"
+    },
+    {
+      "key": "coding_skill_score",
+      "label": "Coding Skill Score",
+      "weight": 0.1052,
+      "strength_pct": 82.9,
+      "direction": "Positive"
+    },
+    {
+      "key": "communication_skill_score",
+      "label": "Communication Skill Score",
+      "weight": 0.0617,
+      "strength_pct": 48.6,
+      "direction": "Positive"
+    },
+    {
+      "key": "cgpa",
+      "label": "CGPA",
+      "weight": 0.0256,
+      "strength_pct": 20.2,
+      "direction": "Positive"
+    }
+  ],
+  "models": [
+    {
+      "id": "logistic_regression",
+      "name": "Logistic Regression",
+      "short_name": "Logistic Regression",
+      "accuracy": 55.77,
+      "precision": 56.41,
+      "recall": 82.63,
+      "f1_score": 67.05,
+      "roc_auc": 56.44,
+      "cv_mean": 55.47,
+      "cv_std": 0.26,
+      "cv_folds": [
+        55.27,
+        55.88,
+        55.42,
+        55.22,
+        55.71,
+        55.16,
+        55.32,
+        55.27,
+        55.56,
+        55.88
+      ],
+      "train_time_sec": 0.0202,
+      "predict_time_sec": 0.0041,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            2154,
+            6954
+          ],
+          [
+            1892,
+            9000
+          ]
+        ],
+        "tn": 2154,
+        "fp": 6954,
+        "fn": 1892,
+        "tp": 9000
+      },
+      "classification_report": {
+        "Not Placed": {
+          "precision": 53.24,
+          "recall": 23.65,
+          "f1_score": 32.75,
+          "support": 9108
+        },
+        "Placed": {
+          "precision": 56.41,
+          "recall": 82.63,
+          "f1_score": 67.05,
+          "support": 10892
+        },
+        "macro avg": {
+          "precision": 54.82,
+          "recall": 53.14,
+          "f1_score": 49.9,
+          "support": 20000
+        },
+        "weighted avg": {
+          "precision": 54.97,
+          "recall": 55.77,
+          "f1_score": 51.43,
+          "support": 20000
+        }
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0235,
+          "tpr": 0.0418
+        },
+        {
+          "fpr": 0.0495,
+          "tpr": 0.0756
+        },
+        {
+          "fpr": 0.0742,
+          "tpr": 0.1071
+        },
+        {
+          "fpr": 0.0982,
+          "tpr": 0.1452
+        },
+        {
+          "fpr": 0.1237,
+          "tpr": 0.1784
+        },
+        {
+          "fpr": 0.1482,
+          "tpr": 0.2102
+        },
+        {
+          "fpr": 0.1746,
+          "tpr": 0.2447
+        },
+        {
+          "fpr": 0.202,
+          "tpr": 0.2743
+        },
+        {
+          "fpr": 0.2298,
+          "tpr": 0.3064
+        },
+        {
+          "fpr": 0.2545,
+          "tpr": 0.3381
+        },
+        {
+          "fpr": 0.2827,
+          "tpr": 0.3663
+        },
+        {
+          "fpr": 0.307,
+          "tpr": 0.3971
+        },
+        {
+          "fpr": 0.3354,
+          "tpr": 0.4244
+        },
+        {
+          "fpr": 0.3645,
+          "tpr": 0.4529
+        },
+        {
+          "fpr": 0.391,
+          "tpr": 0.4847
+        },
+        {
+          "fpr": 0.4209,
+          "tpr": 0.5143
+        },
+        {
+          "fpr": 0.4477,
+          "tpr": 0.5398
+        },
+        {
+          "fpr": 0.4736,
+          "tpr": 0.5678
+        },
+        {
+          "fpr": 0.5027,
+          "tpr": 0.5956
+        },
+        {
+          "fpr": 0.531,
+          "tpr": 0.6221
+        },
+        {
+          "fpr": 0.5582,
+          "tpr": 0.6489
+        },
+        {
+          "fpr": 0.5872,
+          "tpr": 0.676
+        },
+        {
+          "fpr": 0.6188,
+          "tpr": 0.7021
+        },
+        {
+          "fpr": 0.6505,
+          "tpr": 0.7284
+        },
+        {
+          "fpr": 0.6805,
+          "tpr": 0.7554
+        },
+        {
+          "fpr": 0.7087,
+          "tpr": 0.7827
+        },
+        {
+          "fpr": 0.7429,
+          "tpr": 0.8094
+        },
+        {
+          "fpr": 0.7723,
+          "tpr": 0.8332
+        },
+        {
+          "fpr": 0.8078,
+          "tpr": 0.857
+        },
+        {
+          "fpr": 0.8381,
+          "tpr": 0.8807
+        },
+        {
+          "fpr": 0.8689,
+          "tpr": 0.9067
+        },
+        {
+          "fpr": 0.9013,
+          "tpr": 0.9317
+        },
+        {
+          "fpr": 0.9343,
+          "tpr": 0.957
+        },
+        {
+          "fpr": 0.9696,
+          "tpr": 0.9782
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "advantages": "Fast to train and predict, low memory usage, outputs calibrated probabilities, and provides clear feature weights.",
+      "limitations": "Assumes a linear relationship between standardized student scores and log-odds of placement.",
+      "interpretability_note": "High \u2014 directly inspectable coefficient per feature",
+      "computational_note": "Very Low \u2014 stores only 5 feature weights + bias",
+      "selected": true,
+      "selection_summary": "Selected with an overall Decision Matrix score of 9.57/10: it achieved 55.77% test accuracy, 67.05% F1-score, 56.44% ROC-AUC, and 55.47% \u00b1 0.26% repeated CV stability while training in 0.0202s and predicting 20,000 students in 0.0041s.",
+      "decision_matrix": {
+        "predictive_performance": 9.5,
+        "stability": 9.5,
+        "speed": 9.8,
+        "interpretability": 9.5,
+        "computational_efficiency": 9.6,
+        "overall_score": 9.57
+      }
+    },
+    {
+      "id": "decision_tree",
+      "name": "Decision Tree",
+      "short_name": "Decision Tree",
+      "accuracy": 54.97,
+      "precision": 56.11,
+      "recall": 79.51,
+      "f1_score": 65.79,
+      "roc_auc": 55.37,
+      "cv_mean": 55.02,
+      "cv_std": 0.36,
+      "cv_folds": [
+        54.94,
+        54.84,
+        55.27,
+        55.09,
+        54.84,
+        54.54,
+        55.33,
+        54.39,
+        55.57,
+        55.43
+      ],
+      "train_time_sec": 0.2256,
+      "predict_time_sec": 0.0064,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            2334,
+            6774
+          ],
+          [
+            2232,
+            8660
+          ]
+        ],
+        "tn": 2334,
+        "fp": 6774,
+        "fn": 2232,
+        "tp": 8660
+      },
+      "classification_report": {
+        "Not Placed": {
+          "precision": 51.12,
+          "recall": 25.63,
+          "f1_score": 34.14,
+          "support": 9108
+        },
+        "Placed": {
+          "precision": 56.11,
+          "recall": 79.51,
+          "f1_score": 65.79,
+          "support": 10892
+        },
+        "macro avg": {
+          "precision": 53.61,
+          "recall": 52.57,
+          "f1_score": 49.96,
+          "support": 20000
+        },
+        "weighted avg": {
+          "precision": 53.84,
+          "recall": 54.97,
+          "f1_score": 51.38,
+          "support": 20000
+        }
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0001,
+          "tpr": 0.0006
+        },
+        {
+          "fpr": 0.0004,
+          "tpr": 0.0011
+        },
+        {
+          "fpr": 0.0019,
+          "tpr": 0.0024
+        },
+        {
+          "fpr": 0.0044,
+          "tpr": 0.007
+        },
+        {
+          "fpr": 0.0074,
+          "tpr": 0.012
+        },
+        {
+          "fpr": 0.0076,
+          "tpr": 0.0124
+        },
+        {
+          "fpr": 0.0128,
+          "tpr": 0.0183
+        },
+        {
+          "fpr": 0.0429,
+          "tpr": 0.0642
+        },
+        {
+          "fpr": 0.054,
+          "tpr": 0.0784
+        },
+        {
+          "fpr": 0.0649,
+          "tpr": 0.0962
+        },
+        {
+          "fpr": 0.0685,
+          "tpr": 0.1018
+        },
+        {
+          "fpr": 0.0964,
+          "tpr": 0.1357
+        },
+        {
+          "fpr": 0.124,
+          "tpr": 0.171
+        },
+        {
+          "fpr": 0.139,
+          "tpr": 0.1868
+        },
+        {
+          "fpr": 0.2072,
+          "tpr": 0.2666
+        },
+        {
+          "fpr": 0.2254,
+          "tpr": 0.2897
+        },
+        {
+          "fpr": 0.2927,
+          "tpr": 0.362
+        },
+        {
+          "fpr": 0.324,
+          "tpr": 0.3976
+        },
+        {
+          "fpr": 0.3482,
+          "tpr": 0.4265
+        },
+        {
+          "fpr": 0.4149,
+          "tpr": 0.4934
+        },
+        {
+          "fpr": 0.5727,
+          "tpr": 0.6471
+        },
+        {
+          "fpr": 0.5973,
+          "tpr": 0.6709
+        },
+        {
+          "fpr": 0.6177,
+          "tpr": 0.6884
+        },
+        {
+          "fpr": 0.7171,
+          "tpr": 0.7729
+        },
+        {
+          "fpr": 0.7437,
+          "tpr": 0.7951
+        },
+        {
+          "fpr": 0.9062,
+          "tpr": 0.9312
+        },
+        {
+          "fpr": 0.9641,
+          "tpr": 0.9748
+        },
+        {
+          "fpr": 0.9921,
+          "tpr": 0.9928
+        },
+        {
+          "fpr": 0.9982,
+          "tpr": 0.9962
+        },
+        {
+          "fpr": 0.9987,
+          "tpr": 0.9969
+        },
+        {
+          "fpr": 0.999,
+          "tpr": 0.9978
+        },
+        {
+          "fpr": 0.9992,
+          "tpr": 0.9983
+        },
+        {
+          "fpr": 0.9992,
+          "tpr": 0.9994
+        },
+        {
+          "fpr": 0.9995,
+          "tpr": 0.9994
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "advantages": "Easy-to-follow if-else decision rules, captures non-linear thresholds, and requires minimal tuning to explain.",
+      "limitations": "Single trees can overfit noisy patterns or become sensitive to small data variations if depth is unconstrained.",
+      "interpretability_note": "High \u2014 explicit depth-6 if-else threshold rules",
+      "computational_note": "Low \u2014 compact tree structure",
+      "selected": false,
+      "selection_summary": "Scored 8.05/10 in the Decision Matrix (54.97% accuracy, 55.37% ROC-AUC, 55.02% \u00b1 0.36% CV, 0.2256s fit / 0.0064s predict) \u2014 outperformed on combined performance, stability, speed, and interpretability criteria.",
+      "decision_matrix": {
+        "predictive_performance": 8.76,
+        "stability": 7.19,
+        "speed": 6.7,
+        "interpretability": 9.0,
+        "computational_efficiency": 8.6,
+        "overall_score": 8.05
+      }
+    },
+    {
+      "id": "knn",
+      "name": "K-Nearest Neighbors (KNN)",
+      "short_name": "KNN",
+      "accuracy": 52.92,
+      "precision": 55.66,
+      "recall": 66.72,
+      "f1_score": 60.69,
+      "roc_auc": 52.87,
+      "cv_mean": 53.06,
+      "cv_std": 0.39,
+      "cv_folds": [
+        53.1,
+        53.29,
+        53.38,
+        52.49,
+        53.47,
+        53.51,
+        52.61,
+        52.99,
+        53.36,
+        52.46
+      ],
+      "train_time_sec": 0.0368,
+      "predict_time_sec": 1.2899,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            3318,
+            5790
+          ],
+          [
+            3625,
+            7267
+          ]
+        ],
+        "tn": 3318,
+        "fp": 5790,
+        "fn": 3625,
+        "tp": 7267
+      },
+      "classification_report": {
+        "Not Placed": {
+          "precision": 47.79,
+          "recall": 36.43,
+          "f1_score": 41.34,
+          "support": 9108
+        },
+        "Placed": {
+          "precision": 55.66,
+          "recall": 66.72,
+          "f1_score": 60.69,
+          "support": 10892
+        },
+        "macro avg": {
+          "precision": 51.72,
+          "recall": 51.57,
+          "f1_score": 51.02,
+          "support": 20000
+        },
+        "weighted avg": {
+          "precision": 52.07,
+          "recall": 52.92,
+          "f1_score": 51.88,
+          "support": 20000
+        }
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0002,
+          "tpr": 0.0001
+        },
+        {
+          "fpr": 0.002,
+          "tpr": 0.0011
+        },
+        {
+          "fpr": 0.0047,
+          "tpr": 0.006
+        },
+        {
+          "fpr": 0.0124,
+          "tpr": 0.0175
+        },
+        {
+          "fpr": 0.0311,
+          "tpr": 0.0409
+        },
+        {
+          "fpr": 0.0683,
+          "tpr": 0.0877
+        },
+        {
+          "fpr": 0.1344,
+          "tpr": 0.1593
+        },
+        {
+          "fpr": 0.2255,
+          "tpr": 0.2617
+        },
+        {
+          "fpr": 0.3488,
+          "tpr": 0.3935
+        },
+        {
+          "fpr": 0.4924,
+          "tpr": 0.5361
+        },
+        {
+          "fpr": 0.6357,
+          "tpr": 0.6672
+        },
+        {
+          "fpr": 0.7602,
+          "tpr": 0.7858
+        },
+        {
+          "fpr": 0.8628,
+          "tpr": 0.8789
+        },
+        {
+          "fpr": 0.9248,
+          "tpr": 0.9378
+        },
+        {
+          "fpr": 0.9652,
+          "tpr": 0.9711
+        },
+        {
+          "fpr": 0.9856,
+          "tpr": 0.9876
+        },
+        {
+          "fpr": 0.9944,
+          "tpr": 0.9958
+        },
+        {
+          "fpr": 0.9974,
+          "tpr": 0.9989
+        },
+        {
+          "fpr": 0.9993,
+          "tpr": 1.0
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "advantages": "Simple distance-based intuition with zero parametric assumptions; adapts naturally to local neighborhoods.",
+      "limitations": "Prediction is slow on large datasets because every query compares against 80,000 training records in memory.",
+      "interpretability_note": "Moderate-Low \u2014 relies on nearest-neighbor lookups",
+      "computational_note": "High \u2014 retains full training set for distance checks",
+      "selected": false,
+      "selection_summary": "Scored 5.51/10 in the Decision Matrix (52.92% accuracy, 52.87% ROC-AUC, 53.06% \u00b1 0.39% CV, 0.0368s fit / 1.2899s predict) \u2014 outperformed on combined performance, stability, speed, and interpretability criteria.",
+      "decision_matrix": {
+        "predictive_performance": 6.5,
+        "stability": 6.5,
+        "speed": 4.31,
+        "interpretability": 5.0,
+        "computational_efficiency": 3.2,
+        "overall_score": 5.51
+      }
+    },
+    {
+      "id": "random_forest",
+      "name": "Random Forest",
+      "short_name": "Random Forest",
+      "accuracy": 55.28,
+      "precision": 56.0,
+      "recall": 83.47,
+      "f1_score": 67.03,
+      "roc_auc": 55.74,
+      "cv_mean": 55.49,
+      "cv_std": 0.28,
+      "cv_folds": [
+        55.34,
+        55.51,
+        55.56,
+        55.3,
+        55.78,
+        54.97,
+        55.35,
+        55.31,
+        55.88,
+        55.86
+      ],
+      "train_time_sec": 1.6018,
+      "predict_time_sec": 0.0552,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            1964,
+            7144
+          ],
+          [
+            1800,
+            9092
+          ]
+        ],
+        "tn": 1964,
+        "fp": 7144,
+        "fn": 1800,
+        "tp": 9092
+      },
+      "classification_report": {
+        "Not Placed": {
+          "precision": 52.18,
+          "recall": 21.56,
+          "f1_score": 30.52,
+          "support": 9108
+        },
+        "Placed": {
+          "precision": 56.0,
+          "recall": 83.47,
+          "f1_score": 67.03,
+          "support": 10892
+        },
+        "macro avg": {
+          "precision": 54.09,
+          "recall": 52.52,
+          "f1_score": 48.77,
+          "support": 20000
+        },
+        "weighted avg": {
+          "precision": 54.26,
+          "recall": 55.28,
+          "f1_score": 50.4,
+          "support": 20000
+        }
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0245,
+          "tpr": 0.0375
+        },
+        {
+          "fpr": 0.0475,
+          "tpr": 0.0714
+        },
+        {
+          "fpr": 0.0705,
+          "tpr": 0.1037
+        },
+        {
+          "fpr": 0.0975,
+          "tpr": 0.1341
+        },
+        {
+          "fpr": 0.1226,
+          "tpr": 0.1677
+        },
+        {
+          "fpr": 0.149,
+          "tpr": 0.2004
+        },
+        {
+          "fpr": 0.1733,
+          "tpr": 0.2352
+        },
+        {
+          "fpr": 0.2002,
+          "tpr": 0.2669
+        },
+        {
+          "fpr": 0.2262,
+          "tpr": 0.2965
+        },
+        {
+          "fpr": 0.2533,
+          "tpr": 0.327
+        },
+        {
+          "fpr": 0.2802,
+          "tpr": 0.356
+        },
+        {
+          "fpr": 0.3116,
+          "tpr": 0.3846
+        },
+        {
+          "fpr": 0.3403,
+          "tpr": 0.4154
+        },
+        {
+          "fpr": 0.3685,
+          "tpr": 0.445
+        },
+        {
+          "fpr": 0.3961,
+          "tpr": 0.4786
+        },
+        {
+          "fpr": 0.4262,
+          "tpr": 0.5078
+        },
+        {
+          "fpr": 0.4539,
+          "tpr": 0.5331
+        },
+        {
+          "fpr": 0.4787,
+          "tpr": 0.564
+        },
+        {
+          "fpr": 0.5093,
+          "tpr": 0.5937
+        },
+        {
+          "fpr": 0.5369,
+          "tpr": 0.6207
+        },
+        {
+          "fpr": 0.5635,
+          "tpr": 0.6467
+        },
+        {
+          "fpr": 0.5918,
+          "tpr": 0.6726
+        },
+        {
+          "fpr": 0.6233,
+          "tpr": 0.6989
+        },
+        {
+          "fpr": 0.6551,
+          "tpr": 0.7229
+        },
+        {
+          "fpr": 0.6837,
+          "tpr": 0.7479
+        },
+        {
+          "fpr": 0.7141,
+          "tpr": 0.7741
+        },
+        {
+          "fpr": 0.7451,
+          "tpr": 0.8015
+        },
+        {
+          "fpr": 0.7744,
+          "tpr": 0.827
+        },
+        {
+          "fpr": 0.8061,
+          "tpr": 0.854
+        },
+        {
+          "fpr": 0.8363,
+          "tpr": 0.8786
+        },
+        {
+          "fpr": 0.8669,
+          "tpr": 0.9041
+        },
+        {
+          "fpr": 0.8995,
+          "tpr": 0.9299
+        },
+        {
+          "fpr": 0.9336,
+          "tpr": 0.9554
+        },
+        {
+          "fpr": 0.9648,
+          "tpr": 0.9784
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ],
+      "advantages": "Combines 80 decision trees to reduce variance, handles non-linear interactions, and offers feature importances.",
+      "limitations": "Slower to train and predict than a single model, uses more memory, and is less transparent than linear weights.",
+      "interpretability_note": "Moderate \u2014 feature importances only, not single rules",
+      "computational_note": "Moderate-High \u2014 evaluates 80 trees per prediction",
+      "selected": false,
+      "selection_summary": "Scored 7.18/10 in the Decision Matrix (55.28% accuracy, 55.74% ROC-AUC, 55.49% \u00b1 0.28% CV, 1.6018s fit / 0.0552s predict) \u2014 outperformed on combined performance, stability, speed, and interpretability criteria.",
+      "decision_matrix": {
+        "predictive_performance": 9.2,
+        "stability": 9.04,
+        "speed": 4.0,
+        "interpretability": 5.8,
+        "computational_efficiency": 4.8,
+        "overall_score": 7.18
+      }
+    }
+  ]
+}
